@@ -1,0 +1,68 @@
+{
+  "C": 20.0,
+  "cv_5fold_grouped": {
+    "accuracy": 0.898,
+    "precision": 0.8981,
+    "recall": 0.9246,
+    "f1": 0.9111,
+    "confusion": {
+      "tn": 202,
+      "fp": 32,
+      "fn": 23,
+      "tp": 282
+    }
+  },
+  "holdout": {
+    "accuracy": 0.9,
+    "precision": 0.9286,
+    "recall": 0.8667,
+    "f1": 0.8966,
+    "confusion": {
+      "tn": 28,
+      "fp": 2,
+      "fn": 4,
+      "tp": 26
+    }
+  },
+  "holdout_mistakes": [
+    {
+      "id": "x09",
+      "label": "scam",
+      "p_scam": 0.452,
+      "text": "Your JazzCash wallet has been flagged. Visit jazz-wallet-secure.com and log in with your MPIN to restore access."
+    },
+    {
+      "id": "x24",
+      "label": "scam",
+      "p_scam": 0.497,
+      "text": "FBR Alert: Your NTN has been suspended due to non-payment. Pay penalty of Rs 7,500 now to avoid legal action."
+    },
+    {
+      "id": "x26",
+      "label": "scam",
+      "p_scam": 0.381,
+      "text": "You've been chosen for a free Hajj ticket by the Ministry of Religious Affairs. Send Rs 5,000 for document verification."
+    },
+    {
+      "id": "x28",
+      "label": "scam",
+      "p_scam": 0.401,
+      "text": "Uncle, Bilal here from a new number. I'm stuck at the airport and need Rs 25,000 right now. Please don't tell anyone."
+    },
+    {
+      "id": "y14",
+      "label": "ham",
+      "p_scam": 0.618,
+      "text": "Yaar wo inaam wali baat sach thi, hamari team ko hackathon me pehla inaam mila!"
+    },
+    {
+      "id": "y20",
+      "label": "ham",
+      "p_scam": 0.516,
+      "text": "Aap ka passport print ho gaya hai, 7 din baad office se wasool kar lein"
+    }
+  ],
+  "n_features": 6000,
+  "n_train": 539,
+  "n_holdout": 60
+}
