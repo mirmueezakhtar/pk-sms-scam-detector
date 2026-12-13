@@ -233,8 +233,14 @@ def main() -> int:
 
     new_model = json.dumps(model, ensure_ascii=False, separators=(",", ":"))
     if args.check:
-        old = MODEL_OUT.read_text(encoding="utf-8") if MODEL_OUT.exists() else ""
-        if old.strip() != new_model:
+        old = json.loads(MODEL_OUT.read_text(encoding="utf-8")) if MODEL_OUT.exists() else {}
+        # small float drift between sklearn/numpy/BLAS versions is fine
+        same = (old.get("ngram_range") == model["ngram_range"]
+                and set(old.get("features", {})) == set(model["features"])
+                and abs(old.get("intercept", 1e9) - model["intercept"]) < 1e-2
+                and all(abs(a - b) < 1e-2 for k, v in model["features"].items()
+                        for a, b in zip(v, old["features"][k])))
+        if not same:
             print("web/model.json is out of date, run python train/train.py", file=sys.stderr)
             return 1
         print("web/model.json is up to date")
