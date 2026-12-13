@@ -233,14 +233,20 @@ def main() -> int:
 
     new_model = json.dumps(model, ensure_ascii=False, separators=(",", ":"))
     if args.check:
-        old = json.loads(MODEL_OUT.read_text(encoding="utf-8")) if MODEL_OUT.exists() else {}
-        # small float drift between sklearn/numpy/BLAS versions is fine
-        same = (old.get("ngram_range") == model["ngram_range"]
-                and set(old.get("features", {})) == set(model["features"])
-                and abs(old.get("intercept", 1e9) - model["intercept"]) < 1e-2
-                and all(abs(a - b) < 1e-2 for k, v in model["features"].items()
-                        for a, b in zip(v, old["features"][k])))
-        if not same:
+        if not MODEL_OUT.exists():
+            print("web/model.json is missing, run python train/train.py", file=sys.stderr)
+            return 1
+        old = json.loads(MODEL_OUT.read_text(encoding="utf-8"))
+        # Different scikit-learn/numpy versions can pick slightly different
+        # n-grams at the max_features cut-off, so compare what the models
+        # predict instead of the raw weights.
+        texts = [r["text"] for r in rows] + [r["text"] for r in hold]
+        diffs = [abs(predict_from_export(old, t) - predict_from_export(model, t)) for t in texts]
+        flips = sum((predict_from_export(old, t) >= THRESHOLD) != (predict_from_export(model, t) >= THRESHOLD)
+                    for t in texts)
+        print(f"committed vs retrained: max probability difference {max(diffs):.4f}, "
+              f"{flips} of {len(texts)} verdicts differ")
+        if max(diffs) > 0.25 or flips > len(texts) // 100:
             print("web/model.json is out of date, run python train/train.py", file=sys.stderr)
             return 1
         print("web/model.json is up to date")
