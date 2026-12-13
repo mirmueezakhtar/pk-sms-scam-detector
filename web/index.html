@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMS Scam Checker for Pakistan</title>
+  <meta name="description" content="Paste an SMS and check if it looks like a scam. English, Urdu and Roman Urdu. Works offline, nothing is uploaded.">
+  <meta name="theme-color" content="#0f5132">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <div class="brand">
+        <img src="icon.svg" alt="" width="28" height="28">
+        <span data-i18n="title">SMS Scam Checker</span>
+      </div>
+      <button id="lang" class="lang" type="button" aria-label="Switch language">اردو</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="intro" data-i18n="intro">Got a strange message about BISP, a prize, your JazzCash account or a parcel? Paste it here to check it.</p>
+
+    <label for="sms" class="label" data-i18n="label">Message</label>
+    <textarea id="sms" rows="6" dir="auto" placeholder="Paste the SMS here..." data-i18n-placeholder="placeholder"></textarea>
+
+    <div class="actions">
+      <button id="check" class="primary" type="button" data-i18n="check">Check message</button>
+      <button id="clear" class="ghost" type="button" data-i18n="clear">Clear</button>
+    </div>
+
+    <details class="examples">
+      <summary data-i18n="examples">Try an example</summary>
+      <div id="example-list" class="chips"></div>
+    </details>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="verdict">
+        <div id="badge" class="badge"></div>
+        <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+        <div id="risk-text" class="risk-text"></div>
+      </div>
+      <h2 data-i18n="why">Why</h2>
+      <ul id="reasons" class="reasons"></ul>
+      <h2 data-i18n="what">What you should do</h2>
+      <ul id="advice" class="advice"></ul>
+    </section>
+
+    <section class="tips">
+      <h2 data-i18n="tipsTitle">Stay safe</h2>
+      <ul id="tips"></ul>
+    </section>
+
+    <p class="privacy" data-i18n="privacy">Your message never leaves this device. The check runs in your browser and works without internet after the first visit.</p>
+  </main>
+
+  <footer class="wrap foot">
+    <span data-i18n="foot">This is a helper, not a guarantee. When in doubt, call the official helpline.</span>
+    <a href="https://github.com/mirmueezakhtar/pk-sms-scam-detector">GitHub</a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

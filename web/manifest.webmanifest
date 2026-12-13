@@ -1,0 +1,10 @@
+{
+  "name": "SMS Scam Checker (Pakistan)",
+  "short_name": "Scam Checker",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f4",
+  "theme_color": "#0f5132",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "share_target": { "action": "./", "method": "GET", "params": { "text": "text" } }
+}

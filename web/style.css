@@ -1,0 +1,100 @@
+:root {
+  --bg: #f6f7f4;
+  --card: #ffffff;
+  --ink: #1b1f1d;
+  --muted: #5d6762;
+  --line: #dde2de;
+  --green: #0f5132;
+  --green-soft: #e3f1e8;
+  --amber: #8a5a00;
+  --amber-soft: #fdf1d6;
+  --red: #a4161a;
+  --red-soft: #fbe3e3;
+  --radius: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+html[dir="rtl"] body {
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", system-ui, sans-serif;
+  line-height: 2;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+
+.top { background: var(--green); color: #fff; }
+.top-row { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 1.05rem; }
+.lang {
+  background: rgba(255, 255, 255, 0.15); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer;
+}
+
+.intro { color: var(--muted); margin: 20px 0 16px; }
+.label { display: block; font-weight: 600; margin-bottom: 6px; }
+
+textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px;
+  font: inherit; font-size: 1rem; background: var(--card); resize: vertical; min-height: 130px;
+}
+textarea:focus { outline: 3px solid var(--green-soft); border-color: var(--green); }
+
+.actions { display: flex; gap: 10px; margin: 12px 0; }
+button { font: inherit; cursor: pointer; }
+.primary {
+  flex: 1; background: var(--green); color: #fff; border: 0; border-radius: var(--radius);
+  padding: 13px 16px; font-weight: 650; font-size: 1rem;
+}
+.primary:active { transform: translateY(1px); }
+.ghost { background: transparent; border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 18px; color: var(--muted); }
+
+.examples { margin: 6px 0 18px; }
+.examples summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.chips { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.chip {
+  text-align: start; background: var(--card); border: 1px dashed var(--line); border-radius: 10px;
+  padding: 8px 12px; color: var(--muted); font-size: 0.9rem;
+}
+
+.result { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 20px; }
+.result h2 { font-size: 0.95rem; margin: 16px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+html[dir="rtl"] .result h2 { text-transform: none; letter-spacing: 0; }
+.verdict { display: grid; gap: 8px; }
+.badge { font-size: 1.4rem; font-weight: 750; }
+.meter { height: 10px; background: #eef0ee; border-radius: 999px; overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+.risk-text { color: var(--muted); font-size: 0.9rem; }
+
+.result[data-level="scam"] { border-color: var(--red); background: linear-gradient(var(--red-soft), var(--card) 90px); }
+.result[data-level="scam"] .badge { color: var(--red); }
+.result[data-level="scam"] .meter span { background: var(--red); }
+.result[data-level="suspicious"] { border-color: #d9a400; background: linear-gradient(var(--amber-soft), var(--card) 90px); }
+.result[data-level="suspicious"] .badge { color: var(--amber); }
+.result[data-level="suspicious"] .meter span { background: #d9a400; }
+.result[data-level="safe"] { border-color: var(--green); background: linear-gradient(var(--green-soft), var(--card) 90px); }
+.result[data-level="safe"] .badge { color: var(--green); }
+.result[data-level="safe"] .meter span { background: var(--green); }
+
+.reasons, .advice, .tips ul { margin: 0; padding-inline-start: 20px; }
+.reasons li, .advice li, .tips li { margin: 4px 0; }
+
+.tips { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+.tips h2 { font-size: 1rem; margin: 0 0 6px; }
+.privacy { color: var(--muted); font-size: 0.85rem; margin: 16px 0; }
+.foot { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.8rem; padding-bottom: 28px; }
+.foot a { color: var(--green); }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111513; --card: #1a201d; --ink: #e8ece9; --muted: #a3ada7; --line: #2c3530;
+    --green-soft: #183326; --amber-soft: #3a2e10; --red-soft: #3d1517;
+  }
+  .meter { background: #2c3530; }
+  .result[data-level="safe"] .badge { color: #6fcf97; }
+  .result[data-level="scam"] .badge { color: #ff8a8a; }
+  .result[data-level="suspicious"] .badge { color: #f2c94c; }
+  .examples summary, .foot a { color: #6fcf97; }
+}
